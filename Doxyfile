@@ -1,0 +1,11 @@
+PROJECT_NAME           = "Лабораторная работа 4"
+OUTPUT_LANGUAGE        = Russian
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+INPUT                  = .
+FILE_PATTERNS          = *.cpp *.h
+RECURSIVE              = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = YES
+USE_PDFLATEX           = YES
+LATEX_BATCHMODE        = YES
