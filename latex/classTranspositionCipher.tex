@@ -1,0 +1,159 @@
+\doxysection{Класс Transposition\+Cipher}
+\hypertarget{classTranspositionCipher}{}\label{classTranspositionCipher}\index{TranspositionCipher@{TranspositionCipher}}
+
+
+Класс для шифрования методом табличной маршрутной перестановки.  
+
+
+
+
+{\ttfamily \#include $<$transposition\+Cipher.\+h$>$}
+
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classTranspositionCipher_a2ba9f15b57b1fb6da8fcc6deaadb9d53}{Transposition\+Cipher}} ()=delete
+\begin{DoxyCompactList}\small\item\em Конструктор без параметров запрещен \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classTranspositionCipher_a314efcdc2d7cc3cce08988e7da9b7c30}{Transposition\+Cipher}} (int key)
+\begin{DoxyCompactList}\small\item\em Конструктор с установкой ключа. \end{DoxyCompactList}\item 
+std\+::wstring \mbox{\hyperlink{classTranspositionCipher_a22c6c467d270588fd38351451fbc3732}{encrypt}} (const std\+::wstring \&text)
+\begin{DoxyCompactList}\small\item\em Зашифровывание текста. \end{DoxyCompactList}\item 
+std\+::wstring \mbox{\hyperlink{classTranspositionCipher_a2cfdc1883078132c5ccabfb5f9362f1e}{decrypt}} (const std\+::wstring \&text)
+\begin{DoxyCompactList}\small\item\em Расшифровывание текста. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Закрытые члены}
+\begin{DoxyCompactItemize}
+\item 
+std\+::wstring \mbox{\hyperlink{classTranspositionCipher_a37d219844ce0b190fd2343b95efcaac2}{get\+Valid\+Text}} (const std\+::wstring \&text)
+\begin{DoxyCompactList}\small\item\em Валидация входного текста. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Закрытые данные}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classTranspositionCipher_a6ef60598386e7af4820b884110ce7bc7}{cols}}
+\begin{DoxyCompactList}\small\item\em Количество столбцов таблицы (ключ) \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Класс для шифрования методом табличной маршрутной перестановки. 
+
+\doxysubsection{Конструктор(ы)}
+\Hypertarget{classTranspositionCipher_a2ba9f15b57b1fb6da8fcc6deaadb9d53}\label{classTranspositionCipher_a2ba9f15b57b1fb6da8fcc6deaadb9d53} 
+\index{TranspositionCipher@{TranspositionCipher}!TranspositionCipher@{TranspositionCipher}}
+\index{TranspositionCipher@{TranspositionCipher}!TranspositionCipher@{TranspositionCipher}}
+\doxysubsubsection{\texorpdfstring{TranspositionCipher()}{TranspositionCipher()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Transposition\+Cipher\+::\+Transposition\+Cipher (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+
+
+Конструктор без параметров запрещен 
+
+\Hypertarget{classTranspositionCipher_a314efcdc2d7cc3cce08988e7da9b7c30}\label{classTranspositionCipher_a314efcdc2d7cc3cce08988e7da9b7c30} 
+\index{TranspositionCipher@{TranspositionCipher}!TranspositionCipher@{TranspositionCipher}}
+\index{TranspositionCipher@{TranspositionCipher}!TranspositionCipher@{TranspositionCipher}}
+\doxysubsubsection{\texorpdfstring{TranspositionCipher()}{TranspositionCipher()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Transposition\+Cipher\+::\+Transposition\+Cipher (\begin{DoxyParamCaption}\item[{int}]{key }\end{DoxyParamCaption})}
+
+
+
+Конструктор с установкой ключа. 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em key} & Количество столбцов (должно быть \texorpdfstring{$>$}{>} 1). \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если ключ \texorpdfstring{$<$}{<}= 1 или слишком велик. \\
+\hline
+\end{DoxyExceptions}
+
+
+\doxysubsection{Методы}
+\Hypertarget{classTranspositionCipher_a2cfdc1883078132c5ccabfb5f9362f1e}\label{classTranspositionCipher_a2cfdc1883078132c5ccabfb5f9362f1e} 
+\index{TranspositionCipher@{TranspositionCipher}!decrypt@{decrypt}}
+\index{decrypt@{decrypt}!TranspositionCipher@{TranspositionCipher}}
+\doxysubsubsection{\texorpdfstring{decrypt()}{decrypt()}}
+{\footnotesize\ttfamily wstring Transposition\+Cipher\+::decrypt (\begin{DoxyParamCaption}\item[{const std\+::wstring \&}]{text }\end{DoxyParamCaption})}
+
+
+
+Расшифровывание текста. 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em text} & Зашифрованный текст. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Расшифрованная строка. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если текст невалиден или его длина \texorpdfstring{$<$}{<}= ключу. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classTranspositionCipher_a22c6c467d270588fd38351451fbc3732}\label{classTranspositionCipher_a22c6c467d270588fd38351451fbc3732} 
+\index{TranspositionCipher@{TranspositionCipher}!encrypt@{encrypt}}
+\index{encrypt@{encrypt}!TranspositionCipher@{TranspositionCipher}}
+\doxysubsubsection{\texorpdfstring{encrypt()}{encrypt()}}
+{\footnotesize\ttfamily wstring Transposition\+Cipher\+::encrypt (\begin{DoxyParamCaption}\item[{const std\+::wstring \&}]{text }\end{DoxyParamCaption})}
+
+
+
+Зашифровывание текста. 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em text} & Открытый текст. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Зашифрованная строка. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если текст невалиден или его длина \texorpdfstring{$<$}{<}= ключу. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classTranspositionCipher_a37d219844ce0b190fd2343b95efcaac2}\label{classTranspositionCipher_a37d219844ce0b190fd2343b95efcaac2} 
+\index{TranspositionCipher@{TranspositionCipher}!getValidText@{getValidText}}
+\index{getValidText@{getValidText}!TranspositionCipher@{TranspositionCipher}}
+\doxysubsubsection{\texorpdfstring{getValidText()}{getValidText()}}
+{\footnotesize\ttfamily wstring Transposition\+Cipher\+::get\+Valid\+Text (\begin{DoxyParamCaption}\item[{const std\+::wstring \&}]{text }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Валидация входного текста. 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em text} & Исходный текст. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+Валидный текст. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Исключения}
+{\em \doxylink{classcipher__error}{cipher\+\_\+error}} & Если текст пустой или содержит непечатные символы. \\
+\hline
+\end{DoxyExceptions}
+
+
+\doxysubsection{Данные класса}
+\Hypertarget{classTranspositionCipher_a6ef60598386e7af4820b884110ce7bc7}\label{classTranspositionCipher_a6ef60598386e7af4820b884110ce7bc7} 
+\index{TranspositionCipher@{TranspositionCipher}!cols@{cols}}
+\index{cols@{cols}!TranspositionCipher@{TranspositionCipher}}
+\doxysubsubsection{\texorpdfstring{cols}{cols}}
+{\footnotesize\ttfamily int Transposition\+Cipher\+::cols\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Количество столбцов таблицы (ключ) 
+
+
+
+Объявления и описания членов классов находятся в файлах\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{transpositionCipher_8h}{transposition\+Cipher.\+h}}\item 
+\mbox{\hyperlink{transpositionCipher_8cpp}{transposition\+Cipher.\+cpp}}\end{DoxyCompactItemize}

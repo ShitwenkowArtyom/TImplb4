@@ -1,0 +1,7 @@
+<map id="transpositionCipher.h" name="transpositionCipher.h">
+<area shape="rect" id="Node000001" title="Модуль шифра табличной маршрутной перестановки." alt="" coords="5,5,165,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="8,79,67,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,33,55,69,50,66,75,30"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="91,79,178,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="96,29,121,66,117,69,91,33"/>
+</map>

@@ -1,0 +1,20 @@
+<map id="test_transposition.cpp" name="test_transposition.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="197,5,364,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,73,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="243,33,88,79,86,73,241,28"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="341,152,399,177"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="224,33,185,45,151,61,140,70,133,80,133,90,139,102,150,112,169,122,218,137,328,156,327,161,217,142,167,127,148,117,135,106,127,91,128,78,136,66,148,56,183,40,222,28"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="149,79,225,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="267,33,215,72,212,68,264,29"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="250,79,311,104"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="283,31,283,65,278,65,278,31"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="336,79,409,104"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="297,29,349,68,345,72,294,33"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="433,79,621,104"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="321,28,475,72,474,77,320,33"/>
+<area shape="rect" id="Node000008" href="$transpositionCipher_8h.html" title="Модуль шифра табличной маршрутной перестановки." alt="" coords="646,79,806,104"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="353,28,641,74,640,79,352,33"/>
+<area shape="poly" id="edge8_Node000008_Node000003" title=" " alt="" coords="669,107,413,157,412,152,668,101"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="683,152,769,177"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="729,104,729,138,723,138,723,104"/>
+</map>
