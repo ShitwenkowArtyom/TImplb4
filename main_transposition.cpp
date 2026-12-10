@@ -1,3 +1,9 @@
+/**
+ * @file main_transposition.cpp
+ * @author Артём
+ * @brief Главный модуль программы с пользовательским интерфейсом для шифра перестановки.
+ */
+
 #include <iostream>
 #include <locale>
 #include <string>
@@ -29,9 +35,7 @@ int main() {
         try {
             size_t pos;
             key = std::stoi(keyStr, &pos);
-            if (pos != keyStr.size()) {
-                throw std::invalid_argument("Extra characters");
-            }
+            if (pos != keyStr.size()) throw std::invalid_argument("Extra characters");
             cipher = new TranspositionCipher(key);
             wcout << L"Ключ успешно загружен.\n";
         } catch (const cipher_error& e) {
@@ -53,7 +57,6 @@ int main() {
             wcout << L"Ошибка: введено не число.\n";
             continue;
         }
-
         wcin.ignore(numeric_limits<streamsize>::max(), L'\n');
 
         if (op > 2) {
@@ -66,11 +69,8 @@ int main() {
         getline(wcin, text);
 
         try {
-            if (op == 1) {
-                wcout << L"Зашифрованный текст: " << cipher->encrypt(text) << endl;
-            } else {
-                wcout << L"Расшифрованный текст: " << cipher->decrypt(text) << endl;
-            }
+            if (op == 1) wcout << L"Зашифрованный текст: " << cipher->encrypt(text) << endl;
+            else wcout << L"Расшифрованный текст: " << cipher->decrypt(text) << endl;
         } catch (const cipher_error& e) {
             wcerr << L"Ошибка при обработке текста: " << e.what() << endl;
         }
@@ -79,4 +79,3 @@ int main() {
     delete cipher;
     return 0;
 }
-

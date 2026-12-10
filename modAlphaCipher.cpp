@@ -1,3 +1,9 @@
+/**
+ * @file modAlphaCipher.cpp
+ * @author Артём
+ * @brief Реализация модуля шифра Гронсфельда.
+ */
+
 #include "modAlphaCipher.h"
 #include <cwctype>
 
@@ -7,66 +13,39 @@ inline bool isRussianLetter(wchar_t c) {
 }
 
 inline std::wstring modAlphaCipher::getValidKey(const std::wstring& s) {
-    if (s.empty()) {
-        throw cipher_error("Empty key");
-    }
+    if (s.empty()) throw cipher_error("Empty key");
     std::wstring tmp(s);
     for (auto& c : tmp) {
-        if (!isRussianLetter(c)) {
-            throw cipher_error("Invalid key: only Russian letters allowed");
-        }
-        if (iswlower(c)) {
-            c = towupper(c);
-        }
+        if (!isRussianLetter(c)) throw cipher_error("Invalid key: only Russian letters allowed");
+        if (iswlower(c)) c = towupper(c);
     }
-    
     bool allSame = true;
     for (size_t i = 1; i < tmp.size(); i++) {
-        if (tmp[i] != tmp[0]) {
-            allSame = false;
-            break;
-        }
+        if (tmp[i] != tmp[0]) { allSame = false; break; }
     }
-    if (allSame && tmp.size() > 1) {
-        throw cipher_error("Weak key: all characters are the same");
-    }
-    
+    if (allSame && tmp.size() > 1) throw cipher_error("Weak key: all characters are the same");
     return tmp;
 }
 
 inline std::wstring modAlphaCipher::getValidOpenText(const std::wstring& s) {
     std::wstring tmp;
     for (auto c : s) {
-        if (isRussianLetter(c)) {
-            if (iswlower(c)) {
-                tmp.push_back(towupper(c));
-            } else {
-                tmp.push_back(c);
-            }
-        }
+        if (isRussianLetter(c)) tmp.push_back(iswlower(c) ? towupper(c) : c);
     }
-    if (tmp.empty()) {
-        throw cipher_error("Empty open text");
-    }
+    if (tmp.empty()) throw cipher_error("Empty open text");
     return tmp;
 }
 
 inline std::wstring modAlphaCipher::getValidCipherText(const std::wstring& s) {
-    if (s.empty()) {
-        throw cipher_error("Empty cipher text");
-    }
+    if (s.empty()) throw cipher_error("Empty cipher text");
     for (auto c : s) {
-        if (!isRussianLetter(c) || iswlower(c)) {
-            throw cipher_error("Invalid cipher text: only uppercase Russian letters allowed");
-        }
+        if (!isRussianLetter(c) || iswlower(c)) throw cipher_error("Invalid cipher text");
     }
     return s;
 }
 
 modAlphaCipher::modAlphaCipher(const std::wstring& skey) {
-    for (unsigned i = 0; i < numAlpha.size(); i++) {
-        alphaNum[numAlpha[i]] = i;
-    }
+    for (unsigned i = 0; i < numAlpha.size(); i++) alphaNum[numAlpha[i]] = i;
     key = convert(getValidKey(skey));
 }
 
@@ -88,16 +67,12 @@ std::wstring modAlphaCipher::decrypt(const std::wstring& cipher_text) {
 
 inline std::vector<int> modAlphaCipher::convert(const std::wstring& s) {
     std::vector<int> result;
-    for (auto c : s) {
-        result.push_back(alphaNum[c]);
-    }
+    for (auto c : s) result.push_back(alphaNum[c]);
     return result;
 }
 
 inline std::wstring modAlphaCipher::convert(const std::vector<int>& v) {
     std::wstring result;
-    for (auto i : v) {
-        result.push_back(numAlpha[i]);
-    }
+    for (auto i : v) result.push_back(numAlpha[i]);
     return result;
 }
